@@ -7,7 +7,7 @@
     inherit (nixpkgs) lib;
   in {
     overlays.default = final: prev: {
-      inherit (self.packages.${final.system})
+      inherit (self.packages.${final.stdenv.hostPlatform.system})
         minica-deterministic pebble-deterministic;
     };
 
@@ -61,7 +61,7 @@
 
     nixosModules.pebble-deterministic = { config, pkgs, ... }: let
       cfg = config.test-support.pebble-deterministic;
-      inherit (self.packages.${pkgs.system})
+      inherit (self.packages.${pkgs.stdenv.hostPlatform.system})
         minica-deterministic pebble-deterministic;
     in {
       options.test-support.pebble-deterministic = {
